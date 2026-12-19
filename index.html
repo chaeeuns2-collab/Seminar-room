@@ -364,7 +364,8 @@ html{scroll-behavior:auto}
 .click-note svg{stroke:#F4F3F2}
 .click-note span{color:#F4F3F2;margin:0;transform:rotate(-8deg) translateY(-10px)}
 .proof{color:#D9DAF0;font-weight:700;font-size:clamp(17px,1.4vw,20px);margin-top:26px}
-.proof .stars{font-size:16px}
+.proof .stars{font-size:16px;letter-spacing:3px}
+.proof{flex-direction:column;gap:6px;text-align:center}
 .avs b{width:34px;height:34px;font-size:12px;font-family:var(--sans,inherit)}
 .avs b{border-color:var(--night)}
 .stars{color:#F2E6B8}
@@ -453,9 +454,14 @@ footer .contact b{color:var(--ink)}
   .nav{margin:12px 12px 0}
   .hero h1{font-size:5.6vw}
   .checks{margin-top:36px}
-  .click-note{top:-50px;transform:none;align-items:flex-start}
-  .click-note span{transform:rotate(-8deg)}
-  .frame{background:linear-gradient(180deg,var(--night) 0,var(--night) calc(100% - 400px),#0F0F55 calc(100% - 340px),#535388 calc(100% - 290px),#CBCBE6 calc(100% - 245px),#FFFFFF calc(100% - 210px),#FFFFFF 100%)}
+  .click-note{top:-44px;left:calc(100% - 30px);transform:none;align-items:flex-start}
+  .click-note span{transform:rotate(-8deg);font-size:22px}
+  .cta{font-size:20px;padding:8px 8px 8px 26px;gap:14px}
+  .cta .arr{width:44px;height:44px}
+  .cta-row{margin-top:20px}
+  .hero{padding-top:28px}
+  .proof{font-size:15px;margin-top:20px}
+  .frame{background:linear-gradient(180deg,var(--night) 0,var(--night) calc(100% - 320px),#0F0F55 calc(100% - 295px),#535388 calc(100% - 265px),#CBCBE6 calc(100% - 238px),#FFFFFF calc(100% - 215px),#FFFFFF 100%)}
 }
 </style>
 </head>
@@ -498,10 +504,7 @@ footer .contact b{color:var(--ink)}
           </div>
         </div>
 
-        <div class="proof rv" style="--i:4">
-          <div class="avs"><b style="background:#F4F4FB;color:#02023E">AI</b><b style="background:#8F95DA">L</b><b style="background:#5F66C2">P</b><b style="background:#2E3390">+</b></div>
-          <div style="text-align:left;line-height:1.3"><span class="stars">★★★★★</span><br>인공지능응용학과<br class="m-only"><span class="pc-only"> </span>학생 · 교수님 전용</div>
-        </div>
+        <div class="proof rv" style="--i:4"><span class="stars" aria-hidden="true">★★★★★</span><span class="proof-t">인공지능응용학과 학생 · 교수님 전용</span></div>
 
         
       </div>
