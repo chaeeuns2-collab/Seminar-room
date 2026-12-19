@@ -243,14 +243,16 @@ section.block{padding:96px 0 0}
 .btn-ghost{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px}
 
 /* alert */
-.alert{max-width:380px;text-align:center;padding:30px 26px 22px}
-.alert .ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;font-size:26px;font-weight:800}
+.alert{max-width:460px;text-align:center;padding:36px 30px 26px}
+.alert .ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;font-size:26px;font-weight:800}
 .alert .ic.ok{background:#e6f7ef;color:#1b7a4b}
 .alert .ic.warn{background:var(--pink-soft);color:var(--rose)}
 .alert .ic.info{background:var(--aqua-soft);color:var(--sea)}
-.alert h4{margin:0 0 8px;font-size:19px;font-weight:800;letter-spacing:-.035em;line-height:1.4}
-.alert p{margin:0;color:var(--muted);font-size:14px;line-height:1.6;white-space:pre-line}
-.alert .btns{display:flex;gap:8px;margin-top:20px}
+.alert h4{margin:0 0 10px;font-size:23px;font-weight:800;letter-spacing:-.035em;line-height:1.4}
+.alert p{margin:0;color:var(--ink-2);font-size:17px;line-height:1.65;white-space:pre-line}
+.alert .btns{display:flex;gap:8px;margin-top:24px}
+.alert .btns button{font-size:17px}
+.alert .pop-note{font-size:17px}
 .alert .btns button{flex:1;margin:0}
 
 /* ---------- admin ---------- */
@@ -297,17 +299,174 @@ section.block{padding:96px 0 0}
 .toast.ok{background:#1b7a4b}.toast.err{background:var(--red)}
 
 footer{padding:90px 20px 40px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
+footer .contact{font-size:16px;line-height:1.85}
 footer .contact b{color:var(--ink)}
 footer .copy{margin:26px auto 0;padding-top:22px;border-top:1px solid var(--line);max-width:1080px;font-size:13px;color:#8a8e96}
+
+/* ══════════ redesign: night sky hero → warm paper sections ══════════ */
+@font-face{font-family:"Tmon";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/TmonMonsori.woff") format("woff"),url("fonts/TmonMonsori.woff") format("woff");font-weight:900;font-display:swap}
+:root{
+  --page:#FFFFFF; --bg:#FFFFFF; --card:#FFFFFF; --ink:#12124A; --ink-2:#32345E; --muted:#676A87; --line:#E4E6F3;
+  --night:#02023E; --night-2:#0A0A50;
+  --sand:#F0F1FB; --sand-2:#E2E5F7; --clay:#A9AEDD; --clay-ink:#3A3E86;
+  /* keep emphasis colours */
+  --rose:#C8475F; --rose-ink:#9E3A4E; --red:#C8384F; --sea:#3D6EA8;
+  --pink:#C5C9EC; --pink-soft:#F0F1FB; --aqua-soft:#F0F1FB;
+  /* time of day: light → deep warm */
+  --am-a:#CFE6F8; --am-b:#B5D8F3;
+  --pm-a:#A6D0F2; --pm-b:#8EC4EF;
+  --eve-a:#84BEEE; --eve-b:#6DB5EC;
+  /* waiting: warm gold */
+  --wait-a:#F7EEDA; --wait-b:#EFDDB6; --wait-ink:#7A5A1C;
+  --coral:#A9AEDD;
+  --shadow:0 1px 2px rgba(18,18,74,.04),0 18px 40px -24px rgba(18,18,74,.22);
+  --title:"Tmon","Pretendard Variable",Pretendard,sans-serif;
+}
+body{background:var(--page)}
+html{scroll-behavior:auto}
+
+/* hero fills the first screen, full width */
+.frame-outer{max-width:none;margin:0;padding:0}
+.frame-outer .glow::before{display:none}
+.frame{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;border:0;border-radius:0;
+  background:linear-gradient(180deg,var(--night) 0,var(--night) calc(100% - 290px),#0F0F55 calc(100% - 230px),#535388 calc(100% - 180px),#CBCBE6 calc(100% - 135px),#FFFFFF calc(100% - 100px),#FFFFFF 100%)}
+.frame::after{display:none}
+.sky{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sky svg{width:100%;height:100%;display:block}
+.sky .cl{stroke:rgba(205,212,255,.26);stroke-width:.8;stroke-linecap:round;fill:none}
+.sky .st{fill:#fff;transform-box:fill-box;transform-origin:center;animation:twinkle var(--d,4s) ease-in-out var(--dl,0s) infinite}
+
+.sky .dust{fill:#fff;opacity:.35}
+.sky .tw{transform-box:fill-box;transform-origin:center;animation:twinkle var(--d,5s) ease-in-out var(--dl,0s) infinite}
+.sky .dust{opacity:.55}
+@keyframes twinkle{0%,100%{opacity:var(--lo,.35);transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+
+.nav{position:relative;z-index:2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);box-shadow:none;backdrop-filter:blur(10px);margin:18px clamp(12px,3vw,32px) 0}
+.logo{color:#F4EFEA}
+.logo-mark{background:#F4EFEA;color:var(--night)}
+.nav-links{color:#D9D1CB}
+.nav-links a:hover{color:#fff}
+.nav .icon-btn{background:transparent;border-color:rgba(255,255,255,.22);color:#F4EFEA}
+.nav .icon-btn:hover{border-color:#fff;color:#fff}
+.pill-dark{background:#F4EFEA;color:var(--night)}
+.pill-dark .arr{background:var(--night)}
+
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(40px,8vh,90px) 20px 0}
+.badge{position:relative;top:clamp(-56px,-5vh,-24px);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#F2F0EE;font-family:var(--title);font-weight:900;font-size:clamp(18px,1.6vw,22px);padding:7px 22px 7px 8px;letter-spacing:0}
+.badge img{width:38px;height:38px}
+.badge img{background:rgba(255,255,255,.9)}
+.hero h1{position:relative;top:clamp(-56px,-5vh,-24px);font-family:var(--title);font-weight:900;color:#FBF8F5;white-space:nowrap;font-size:clamp(22px,4.9vw,80px);line-height:1.12;letter-spacing:-.01em;margin-top:26px}
+.cta{background:#F4F3F2;color:var(--night);box-shadow:0 18px 40px -18px rgba(255,255,255,.35);font-family:var(--title);font-weight:900;font-size:clamp(24px,2.3vw,32px);padding:11px 11px 11px 40px;letter-spacing:0}
+.cta .arr{width:58px;height:58px}
+.cta:hover{box-shadow:0 22px 44px -18px rgba(255,255,255,.45)}
+.cta .arr{background:var(--night)}
+.click-note{top:50%;transform:translateY(-50%);align-items:center;gap:2px}
+.click-note svg{stroke:#F4F3F2}
+.click-note span{color:#F4F3F2;margin:0;transform:rotate(-8deg) translateY(-10px)}
+.proof{color:#D9DAF0;font-weight:700;font-size:clamp(17px,1.4vw,20px);margin-top:26px}
+.proof .stars{font-size:16px}
+.avs b{width:34px;height:34px;font-size:12px;font-family:var(--sans,inherit)}
+.avs b{border-color:var(--night)}
+.stars{color:#F2E6B8}
+.marquee{margin-top:clamp(36px,6vh,60px);align-self:stretch}
+.chip{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#E7DFD9}
+.chip i{background:#E8D9BE;box-shadow:inset 0 0 0 3px rgba(26,21,20,.55)}
+.chip:nth-child(even) i{background:#8E8079;box-shadow:inset 0 0 0 3px rgba(26,21,20,.55)}
+.checks{max-width:1040px;margin:clamp(40px,8vh,90px) auto 0;padding-bottom:clamp(28px,5vh,48px)}
+.checks > div{color:var(--ink);font-size:clamp(17px,1.4vw,20px)}
+.checks svg{width:28px;height:28px}
+.checks > div + div{border-left-color:rgba(26,21,20,.14)}
+
+/* sections: warm paper */
+section.block{padding:clamp(80px,12vh,128px) 0 0}
+.h2{font-family:var(--title);font-weight:900;letter-spacing:-.01em;color:var(--ink)}
+.lead{font-size:16px}
+.glow::before{background:linear-gradient(115deg,#E4E6FA,#D3D7F5 40%,#ECEEFC 70%,#D9DCF6);opacity:.8}
+.box.card{border-color:var(--line);box-shadow:var(--shadow)}
+.ptable th{background:var(--sand)}
+.choice label:hover{border-color:var(--clay)}
+.choice input{accent-color:var(--ink)}
+.choice label:has(input:checked){border-color:var(--ink);background:var(--sand)}
+.aff-note{background:var(--sand);color:var(--ink-2)}
+.aff-note.cancel-note{background:var(--sand);color:var(--rose-ink)}
+.done{background:var(--ink);color:#F4EFEA}
+.done .btn-ghost{background:#F4EFEA;border-color:#F4EFEA;color:var(--ink)}
+
+.window-note{background:var(--sand);color:var(--ink-2)}
+.window-note b{color:var(--clay-ink)}
+.day:hover{border-color:var(--clay);box-shadow:0 8px 20px -8px rgba(40,44,140,.25)}
+.day.inwin{border-color:#D8DBF2}
+.tag.open{background:var(--sand);color:var(--clay-ink)}
+.tag.admin{background:var(--sand-2);color:var(--ink-2)}
+.bar.has{color:#14325A;box-shadow:inset 0 0 0 1px rgba(60,130,200,.12)}
+.bar.has.eve{color:#12124A}
+.bar.has.mixpend em::before{background:#D3A955}
+.legend i{border-color:rgba(40,44,140,.14)}
+.mascot-talk{border-color:var(--clay);color:var(--ink-2);box-shadow:0 6px 16px rgba(40,44,140,.14)}
+.mascot-talk::after{border-color:var(--clay)}
+.field:focus{border-color:var(--ink);box-shadow:0 0 0 4px var(--sand)}
+.slot:hover{border-color:var(--clay)}
+.slot.busy{background:repeating-linear-gradient(135deg,#F0F1FB 0 5px,#E2E5F7 5px 10px);border-color:#D6D9F1;color:#6E7299}
+.slot.busy small{color:#7C80A6}
+.slot.pend{border-color:#E8D3A6}
+.slot.sel{background:var(--sand-2);border-color:var(--ink);color:var(--ink)}
+.slot-legend .k-pend{border-color:#E8D3A6}
+.slot-legend .k-busy{background:repeating-linear-gradient(135deg,#F0F1FB 0 3px,#E2E5F7 3px 6px);border-color:#D6D9F1}
+.period-lbl i{border-color:rgba(40,44,140,.16)}
+#consent .wrap,#calendar .wrap{max-width:1280px;padding:0 clamp(16px,3vw,40px)}
+#consent .glow{max-width:1200px!important}
+.consent-card{max-width:none;padding:clamp(24px,3.4vw,48px)}
+.box.card{border-radius:32px}
+.cal-shell{padding:clamp(16px,2.6vw,36px)}
+.consent-card .intro,.ptable,.warn-red,.qtitle,.choice label,.aff-note{font-size:16px}
+.day.off{background:repeating-linear-gradient(135deg,#F8F9FD 0 6px,#EFF1FA 6px 12px)}
+.bar{background:#F6F7FC;color:#BEC2DC}
+.tag.off{background:#EEF0F8;color:#7E83A8}
+.legend span:last-child i{background:repeating-linear-gradient(135deg,#F8F9FD 0 3px,#DDE0F2 3px 6px)!important}
+.daylist{background:#F8F9FD}
+.slot.past{background:#F4F5FA;color:#BDC0D6;border-color:#ECEEF6}
+.summary{background:var(--sand)}
+.alert .ic.ok{background:var(--sand);color:var(--ink)}
+.alert .ic.info{background:var(--sand);color:var(--ink)}
+.toast.ok{background:var(--ink)}
+.st.approved{background:#E2E5F7;color:#32345E}
+.admin-top h3 small{background:#E2E5F7}
+.a-ok{background:#E2E5F7;color:#12124A}
+.btn-cancel{border-color:#D0D3EE}
+.btn-cancel:hover{background:var(--sand)}
+.dl-row.pending{background:linear-gradient(90deg,var(--wait-a),transparent)}
+.icon-btn:hover{border-color:var(--clay);color:var(--ink)}
+.nav-links a:hover{color:#fff}
+footer .contact b{color:var(--ink)}
+
+/* motion: first screen rises in, sections reveal while scrolling */
+.intro .rv{opacity:0;animation:rise 1.8s cubic-bezier(.25,.6,.3,1) forwards;animation-delay:calc(var(--i,0) * 260ms + 700ms)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ri{opacity:0;transform:translateY(26px)}
+.ri.in{opacity:1;transform:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--dl,0ms)}
+@media (prefers-reduced-motion:reduce){
+  .sky .tw{animation:none}
+  .intro .rv{animation:none;opacity:1}
+  .ri{opacity:1;transform:none}
+}
+@media (max-width:760px){
+  .nav{margin:12px 12px 0}
+  .hero h1{font-size:5.6vw}
+  .checks{margin-top:36px}
+  .click-note{top:-50px;transform:none;align-items:flex-start}
+  .click-note span{transform:rotate(-8deg)}
+  .frame{background:linear-gradient(180deg,var(--night) 0,var(--night) calc(100% - 400px),#0F0F55 calc(100% - 340px),#535388 calc(100% - 290px),#CBCBE6 calc(100% - 245px),#FFFFFF calc(100% - 210px),#FFFFFF 100%)}
+}
 </style>
 </head>
-<body>
+<body class="intro">
 
 <!-- ============ HERO (둥근 박스) ============ -->
 <div class="frame-outer" id="top">
   <div class="glow">
     <div class="box frame">
-      <header class="nav">
+      <div class="sky" id="sky" aria-hidden="true"></div>
+      <header class="nav rv" style="--i:0">
         <a class="logo" href="#top">
           <span class="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 14c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" opacity=".55"/><circle cx="12" cy="6" r="2.4"/></svg></span>
           AI Seminar
@@ -326,10 +485,10 @@ footer .copy{margin:26px auto 0;padding-top:22px;border-top:1px solid var(--line
       </header>
 
       <div class="hero">
-        <span class="badge"><img id="badgeMascot" alt=""><span>상상관 413호</span></span>
-        <h1>인공지능응용학과<br>세미나실 예약</h1>
+        <span class="badge rv" style="--i:1"><img id="badgeMascot" alt=""><span>상상관 413호</span></span>
+        <h1 class="rv" style="--i:2">인공지능응용학과 세미나실 예약</h1>
 
-        <div class="cta-row">
+        <div class="cta-row rv" style="--i:3">
           <button class="cta" data-book>예약 하기
             <span class="arr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></span>
           </button>
@@ -339,18 +498,18 @@ footer .copy{margin:26px auto 0;padding-top:22px;border-top:1px solid var(--line
           </div>
         </div>
 
-        <div class="proof">
-          <div class="avs"><b style="background:#141519">AI</b><b style="background:#F29191">L</b><b style="background:#e2727a">P</b><b style="background:#f6b3b0">+</b></div>
+        <div class="proof rv" style="--i:4">
+          <div class="avs"><b style="background:#F4F4FB;color:#02023E">AI</b><b style="background:#8F95DA">L</b><b style="background:#5F66C2">P</b><b style="background:#2E3390">+</b></div>
           <div style="text-align:left;line-height:1.3"><span class="stars">★★★★★</span><br>인공지능응용학과<br class="m-only"><span class="pc-only"> </span>학생 · 교수님 전용</div>
         </div>
 
-        <div class="marquee"><div class="track" id="track"></div></div>
+        
       </div>
 
-      <div class="checks">
-        <div><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#141519"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>오늘부터 1개월 이내 예약</div>
-        <div><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#141519"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>담당자 승인제</div>
-        <div><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#141519"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>문의: 02-970-9726</div>
+      <div class="checks rv" style="--i:6">
+        <div><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#02023E"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>오늘부터 1개월 이내 예약</div>
+        <div><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#02023E"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>담당자 승인제</div>
+        <div><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#02023E"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>문의: 02-970-9773</div>
       </div>
     </div>
   </div>
@@ -455,7 +614,7 @@ footer .copy{margin:26px auto 0;padding-top:22px;border-top:1px solid var(--line
 </section>
 
 <footer id="contact">
-  <div class="contact"><b>인공지능응용학과 세미나실</b> · 상상관 4층 413호<span class="pc-only"> · </span><br class="m-only">문의 02-970-9726<br>
+  <div class="contact"><b>인공지능응용학과 세미나실</b> · 상상관 4층 413호<span class="pc-only"> · </span><br class="m-only">문의 02-970-9773<br>
   수집된 개인정보는 세미나실 대여 관리 목적으로만 사용되며, 입력일로부터 6개월 후 삭제됩니다.</div>
   <div class="copy">© 2026 C.E. Jung. All rights reserved</div>
 </footer>
@@ -561,9 +720,9 @@ const HOLIDAYS = {
 
 const OPEN = 9, CLOSE = 22;            // 09:00 ~ 22:00, 1시간 단위
 const PERIODS = [
-  {k:'am', n:'오전', s:9,  e:12, c:'linear-gradient(90deg,var(--am-a),var(--am-b))',  dot:'#ffd6e2'},
-  {k:'pm', n:'오후', s:12, e:18, c:'linear-gradient(90deg,var(--pm-a),var(--pm-b))',  dot:'#f9b9cc'},
-  {k:'eve',n:'저녁', s:18, e:22, c:'linear-gradient(90deg,var(--eve-a),var(--eve-b))',dot:'#f08fad'}
+  {k:'am', n:'오전', s:9,  e:12, c:'linear-gradient(90deg,var(--am-a),var(--am-b))',  dot:'#B5D8F3'},
+  {k:'pm', n:'오후', s:12, e:18, c:'linear-gradient(90deg,var(--pm-a),var(--pm-b))',  dot:'#8EC4EF'},
+  {k:'eve',n:'저녁', s:18, e:22, c:'linear-gradient(90deg,var(--eve-a),var(--eve-b))',dot:'#6DB5EC'}
 ];
 const MIN_MONTH = new Date(2026, 9, 1);   // 2026년 10월부터 조회
 const RETENTION_MONTHS = 6;
@@ -724,20 +883,44 @@ function errorPopup(r){
   if (r.code === 'off') return popup({ type:'warn', title:'주말 및 공휴일은 예약불가입니다' });
   if (r.code === 'badpw') return popup({ type:'warn', title:'비밀번호가 일치하지 않습니다', msg: r.left > 0 ? `남은 시도 ${r.left}회` : '시도 횟수를 모두 사용했습니다. 30분 뒤 다시 시도해 주세요.' });
   if (r.code === 'adminLocked') return popup({ type:'warn', title:'관리자 로그인이 잠시 잠겼습니다', msg:'비밀번호를 10번 틀려 10분간 잠겼습니다.\n10분 뒤 다시 시도해 주세요.' });
-  if (r.code === 'locked') return popup({ type:'warn', title:'잠시 취소할 수 없습니다', msg:'비밀번호를 5번 틀려 30분간 잠겼습니다.\n급하면 관리자에게 문의하세요. (02-970-9726)' });
+  if (r.code === 'locked') return popup({ type:'warn', title:'잠시 취소할 수 없습니다', msg:'비밀번호를 5번 틀려 30분간 잠겼습니다.\n급하면 관리자에게 문의하세요. (02-970-9773)' });
   if (r.code === 'auth') return popup({ type:'warn', title:'관리자 인증이 필요합니다', msg:'다시 로그인해 주세요.' });
   return popup({ type:'warn', title:'처리하지 못했습니다', msg: r.error || '' });
 }
 
 /* ================= 마퀴 ================= */
 (() => {
-  const items = ['평일 09:00 – 22:00 이용','1시간 단위 예약','오늘부터 1개월 이내 신청','주말 · 공휴일 예약불가','담당자 승인 후 확정','수업 시간은 자동 반영','문의 02-970-9726'];
+  const items = ['평일 09:00 – 22:00 이용','1시간 단위 예약','오늘부터 1개월 이내 신청','주말 · 공휴일 예약불가','담당자 승인 후 확정','수업 시간은 자동 반영','문의 02-970-9773'];
   const html = items.map(t => `<span class="chip"><i></i>${t}</span>`).join('');
-  $('#track').innerHTML = html + html;
+  const tr = $('#track'); if (tr) tr.innerHTML = html + html;
 })();
 
 /* ================= 예약 하기 → 동의 → 달력 ================= */
-const goTo = id => requestAnimationFrame(() => $(id).scrollIntoView({ behavior:'smooth', block:'start' }));
+/* 천천히 부드럽게 스크롤 */
+let scrollRaf = 0;
+function easeScrollTo(el, lead = 24){
+  const to = el.getBoundingClientRect().top + window.pageYOffset - lead, from = window.pageYOffset, dist = to - from;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(dist) < 2) { window.scrollTo(0, to); return; }
+  const dur = Math.min(2400, Math.max(1500, Math.abs(dist) * 1.6)); let t0 = null; cancelAnimationFrame(scrollRaf);
+  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+  const step = ts => { if (t0 === null) t0 = ts; const k = Math.min(1, (ts - t0) / dur); window.scrollTo(0, from + dist * ease(k)); if (k < 1) scrollRaf = requestAnimationFrame(step); };
+  scrollRaf = requestAnimationFrame(step);
+}
+['wheel','touchstart','keydown'].forEach(ev => window.addEventListener(ev, () => cancelAnimationFrame(scrollRaf), { passive:true }));
+const goTo = id => requestAnimationFrame(() => { revealIn($(id)); easeScrollTo($(id)); });
+
+/* 내려가면서 위에서부터 하나씩 나타나기 */
+let revIO = null;
+function revealIn(root){
+  if (!root || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!revIO) revIO = new IntersectionObserver(ents => {
+    let k = 0;
+    ents.forEach(en => { if (!en.isIntersecting) return; const el = en.target; el.style.setProperty('--dl', (k++ * 110) + 'ms'); el.classList.add('in'); revIO.unobserve(el); });
+  }, { threshold:.1, rootMargin:'0px 0px -6% 0px' });
+  root.querySelectorAll('.h2,.lead,.consent-card > *,.ptable tr,.cal-head,.window-note,.grid,.admin-top,.tbl-wrap').forEach(el => {
+    if (el.dataset.rev) return; el.dataset.rev = '1'; el.classList.add('ri'); revIO.observe(el);
+  });
+}
 function openConsent(){ $('#consent').hidden = false; goTo('#consent'); }
 document.querySelectorAll('[data-book]').forEach(b => b.addEventListener('click', openConsent));
 document.querySelector('a[href="#consent"]').addEventListener('click', e => { e.preventDefault(); openConsent(); });
@@ -762,7 +945,7 @@ function syncConsentUI(){
 const checked = name => document.querySelector(`input[name=${name}]:checked`)?.value === 'y';
 function resetFrom(names){ names.forEach(n => document.querySelectorAll(`input[name=${n}]`).forEach(i => i.checked = false)); }
 document.querySelectorAll('input[name=agree]').forEach(r => r.addEventListener('change', async () => {
-  if (r.value === 'y'){ $('#cancelBox').classList.remove('lock'); return; }
+  if (r.value === 'y'){ $('#cancelBox').classList.remove('lock'); setTimeout(() => easeScrollTo($('#cancelBox'), innerHeight * .22), 180); return; }
   consented = false; syncConsentUI();
   $('#cancelBox').classList.add('lock'); $('#affBox').classList.add('lock');
   resetFrom(['cancelOk', 'aff']);
@@ -773,7 +956,7 @@ document.querySelectorAll('input[name=cancelOk]').forEach(r => r.addEventListene
     r.checked = false;
     return popup({ type:'warn', title:'개인정보 동의 해주세요', msg:'동의하지 않으면 세미나실 대여가 불가합니다.' });
   }
-  if (r.value === 'y'){ $('#affBox').classList.remove('lock'); return; }
+  if (r.value === 'y'){ $('#affBox').classList.remove('lock'); setTimeout(() => easeScrollTo($('#affBox'), innerHeight * .22), 180); return; }
   consented = false; syncConsentUI();
   $('#affBox').classList.add('lock'); resetFrom(['aff']);
   await popup({ type:'warn', title:'예약이 불가합니다', msg:'수업의 보강, 시험, 학과 회의로\n예약이 취소될 수 있습니다.\n이 안내에 동의해야 예약할 수 있습니다.' });
@@ -785,7 +968,7 @@ document.querySelectorAll('input[name=aff]').forEach(r => r.addEventListener('ch
   }
   if (r.value === 'n'){
     consented = false; syncConsentUI();
-    await popup({ type:'warn', title:'관리자에게 문의하세요.', msg:'(02-970-9726)' });
+    await popup({ type:'warn', title:'관리자에게 문의하세요.', msg:'(02-970-9773)' });
     r.checked = false; return;
   }
   consented = true; syncConsentUI(); renderCal();
@@ -871,7 +1054,7 @@ function showBubble(anchor, ds, pk){
   const p = PERIODS.find(x => x.k === pk);
   const list = onDate(ds).filter(r => r.start < p.e && r.end > p.s);
   const items = list.map(r => {
-    const dot = r.status === 'pending' ? '#7cc4ea' : (PERIODS.find(x => r.start >= x.s && r.start < x.e) || p).dot;
+    const dot = r.status === 'pending' ? '#D3A955' : (PERIODS.find(x => r.start >= x.s && r.start < x.e) || p).dot;
     const st = r.status === 'pending' ? '<span class="st pending">승인대기</span>' : '';
     const label = isAdmin
       ? `${esc(r.name)}${st}<small>${esc(r.dept)}</small>`
@@ -1192,6 +1375,35 @@ $('#cancelForm').addEventListener('submit', async e => {
 
 /* ================= 시작 ================= */
 $('#badgeMascot').src = MASCOT_SRC;
+
+/* 별자리: 별 하나하나 반짝이기 */
+(() => {
+  const host = $('#sky'); if (!host) return;
+  let seed = 7; const r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const W = 1600, H = 1000; let lines = '', stars = '', dust = '';
+  const star = (x, y, R, sp, warm, lo, d, dl) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="tw" style="--d:${d}s;--dl:${dl}s;--lo:${lo}">` +
+    `<circle r="${(R * 4.2).toFixed(2)}" fill="url(#gl)"/>` +
+    (sp ? `<rect x="${-sp}" y="-.35" width="${2 * sp}" height=".7" fill="url(#sk)" transform="rotate(45)"/><rect x="${-sp}" y="-.35" width="${2 * sp}" height=".7" fill="url(#sk)" transform="rotate(-45)"/>` +
+          `<rect x="${-sp * .55}" y="-.25" width="${1.1 * sp}" height=".5" fill="url(#sk)"/><rect x="${-sp * .55}" y="-.25" width="${1.1 * sp}" height=".5" fill="url(#sk)" transform="rotate(90)"/>` : '') +
+    `<circle r="${R.toFixed(2)}" fill="${warm ? '#FFE9CC' : '#FFFFFF'}"/></g></g>`;
+  // 실제 별자리 모양: 북두칠성 · 카시오페이아 · 오리온 · 백조 · 거문고
+  const CONST = [
+    { at:[110,120], k:1.7, p:[[0,0],[40,8],[75,20],[105,40],[110,75],[160,85],[165,45]], e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]] },
+    { at:[1240,95], k:1.6, p:[[0,20],[30,0],[55,30],[85,10],[115,35]], e:[[0,1],[1,2],[2,3],[3,4]] },
+    { at:[150,380], k:1.35, p:[[35,-25],[0,0],[70,-5],[25,55],[35,58],[45,61],[5,112],[75,106]], e:[[0,1],[0,2],[1,3],[2,5],[3,4],[4,5],[3,6],[5,7]] },
+    { at:[1360,330], k:1.3, p:[[50,0],[50,50],[50,112],[0,38],[100,62]], e:[[0,1],[1,2],[3,1],[1,4]] },
+    { at:[730,70], k:1.3, p:[[0,0],[16,26],[38,22],[30,50],[12,54]], e:[[0,1],[1,2],[2,3],[3,4],[4,1]] }
+  ];
+  CONST.forEach(c => {
+    const P = c.p.map(([x, y]) => [c.at[0] + x * c.k, c.at[1] + y * c.k]);
+    c.e.forEach(([i, j]) => { lines += `<line class="cl" x1="${P[i][0].toFixed(1)}" y1="${P[i][1].toFixed(1)}" x2="${P[j][0].toFixed(1)}" y2="${P[j][1].toFixed(1)}"/>`; });
+    P.forEach(([x, y], i) => { const big = i % 3 === 0; stars += star(x, y, big ? 1.6 : 1.2, big ? 13 + r() * 5 : 7 + r() * 3, r() > .8, (.3 + r() * .15).toFixed(2), (3.6 + r() * 2.6).toFixed(2), (-r() * 8).toFixed(2)); });
+  });
+  for (let i = 0; i < 140; i++) { const x = r() * W, y = r() * H * .75, tw = r() > .55;
+    dust += tw ? star(x, y, .65 + r() * .45, r() > .75 ? 4 + r() * 2.5 : 0, r() > .6, (.25 + r() * .15).toFixed(2), (4 + r() * 3.5).toFixed(2), (-r() * 10).toFixed(2)) : `<circle class="dust" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.4 + r() * .5).toFixed(2)}" fill="${r() > .6 ? '#FFE3C2' : '#FFFFFF'}"/>`; }
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin slice"><defs><radialGradient id="gl"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#dfe4ff" stop-opacity=".16"/><stop offset="1" stop-color="#dfe4ff" stop-opacity="0"/></radialGradient><linearGradient id="sk"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>${lines}${dust}${stars}</svg>`;
+})();
+setTimeout(() => document.body.classList.remove('intro'), 5000);
 syncConsentUI();
 refresh();
 </script>
